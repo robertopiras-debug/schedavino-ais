@@ -3525,7 +3525,7 @@ document.addEventListener('click', function(e){
 
 
 
-const APP_VERSION='v301';
+const APP_VERSION='v302';
 
 // ─── SUPABASE via fetch REST (no CDN) — v20 ──────────────────────────────
 const SUPA_URL='https://rstxncushrlvjhlxulty.supabase.co';
@@ -3788,6 +3788,69 @@ async function purgaCestino(){
   }
 }
 
+// ═══ CONTROLLO AGGIORNAMENTO (v301) ══════════════════════════════════════
+// Risolve alla radice la necessità di premere Ctrl+Shift+R dopo ogni rilascio.
+// GitHub Pages decide da sé la Cache-Control di index.html e non permette di
+// configurarla: il file _headers presente nel repo è una convenzione di
+// Netlify/Cloudflare Pages e qui viene semplicemente ignorato, e i
+// <meta http-equiv="Cache-Control"> in testa al documento sono ignorati dai
+// browser per il documento che li contiene. Nessuna delle due difese presenti
+// nel progetto ha quindi mai avuto effetto.
+// Qui l'app interroga un file minuscolo (version.json) con cache:'no-store',
+// che i browser rispettano davvero, e se la versione pubblicata è più recente
+// di quella in esecuzione ricarica se stessa con una query string nuova: per il
+// browser è un indirizzo mai visto, quindi non può essere servito dalla cache.
+//
+// Tre proprietà volute:
+// 1. Gira SOLO all'avvio, prima che l'utente possa avere lavoro non salvato —
+//    non ricarica mai la pagina sotto le mani di chi sta compilando una scheda.
+// 2. Confronto numerico, non di uguaglianza: se version.json resta indietro per
+//    una dimenticanza al rilascio, non succede nulla invece di innescare
+//    ricariche a vuoto.
+// 3. Anti-loop: il tentativo per una data versione viene annotato in
+//    sessionStorage. Se dopo la ricarica è ancora in esecuzione la versione
+//    vecchia (cache particolarmente ostinata, o proxy aziendale), non si
+//    riprova all'infinito: compare un avviso cliccabile e l'app resta usabile.
+async function controllaAggiornamento(){
+  try{
+    var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    var j=await r.json();
+    var pubblicata=j&&j.version;
+    if(!pubblicata) return;
+    var nPub=parseInt(String(pubblicata).replace(/\D/g,''),10);
+    var nCorr=parseInt(String(APP_VERSION).replace(/\D/g,''),10);
+    if(!(nPub>nCorr)){
+      sessionStorage.removeItem('ais_tentativo_aggiornamento');
+      return;
+    }
+    if(sessionStorage.getItem('ais_tentativo_aggiornamento')===String(pubblicata)){
+      avvisaAggiornamento(pubblicata);
+      return;
+    }
+    sessionStorage.setItem('ais_tentativo_aggiornamento',String(pubblicata));
+    location.replace(location.pathname+'?v='+encodeURIComponent(pubblicata));
+  }catch(e){
+    // Offline, file assente o JSON malformato: l'app prosegue normalmente.
+    // Il controllo aggiornamento non deve mai poter impedire l'avvio.
+  }
+}
+
+function avvisaAggiornamento(v){
+  if(document.getElementById('avviso-aggiornamento')) return;
+  var b=document.createElement('div');
+  b.id='avviso-aggiornamento';
+  b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999998;background:#c0006a;color:#fff;'+
+    'padding:12px 14px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;'+
+    'box-shadow:0 -2px 10px rgba(0,0,0,.3)';
+  b.textContent='Disponibile la versione '+v+' — tocca qui per aggiornare';
+  b.onclick=function(){
+    sessionStorage.removeItem('ais_tentativo_aggiornamento');
+    location.replace(location.pathname+'?v='+encodeURIComponent(v)+'&r='+Date.now());
+  };
+  document.body.appendChild(b);
+}
+
 var _explicitLogout=false; // flag: l'utente ha fatto logout esplicito
 
 function initSupabase(){
@@ -3802,6 +3865,7 @@ function initSupabase(){
 
 window.addEventListener('load', function(){
   if(checkRecoveryHash()) return;
+  controllaAggiornamento(); // non attende: se c'è da ricaricare lo fa da sé
   document.querySelectorAll('.app-version').forEach(function(el){ el.textContent=APP_VERSION; });
   // ── Migrazione one-shot v96: fascia ricalcolata su tutti i record ais_punti ──
   // Versioni pre-v55 salvavano la fascia con soglie diverse (es. 88→'Ottimo'

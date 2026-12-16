@@ -1,3 +1,13 @@
+# ATTENZIONE: questo file NON ha alcun effetto su GitHub Pages.
+# La sintassi _headers e' una convenzione di Netlify e Cloudflare Pages.
+# GitHub Pages non legge questo file e non permette di configurare le
+# intestazioni HTTP: serve index.html con una propria Cache-Control.
+# Anche i <meta http-equiv="Cache-Control"> in testa a index.html sono
+# ignorati dai browser per il documento che li contiene.
+# Il controllo aggiornamento vero vive in index.html, funzione
+# controllaAggiornamento(), e si appoggia a version.json.
+# Il file resta qui solo per non rompere un eventuale futuro spostamento
+# dell'hosting su una piattaforma che invece lo onora.
 /*
   Cache-Control: no-cache, no-store, must-revalidate
   Pragma: no-cache
