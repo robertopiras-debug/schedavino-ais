@@ -2164,7 +2164,19 @@ function onLogin(user){
 
   // Controlla se è cambiato l'utente rispetto all'ultima sessione
   var lastUser=localStorage.getItem('ais_last_user');
-  if(lastUser && lastUser!==user.email){
+  // v301 — la condizione NON richiede più che 'ais_last_user' esista.
+  // Prima era "if(lastUser && lastUser!==user.email)": se il marcatore
+  // mancava ma la cache conteneva schede, nessuno le svuotava e il nuovo
+  // utente si ritrovava in home le schede del precedente (il DB gli
+  // restituisce correttamente zero righe — grazie alle policy RLS — ma il
+  // merge con la copia locale le rimetteva in lista). Lo stato "cache piena
+  // senza marcatore" è raggiungibile perché il logout cancella
+  // 'ais_last_user' PRIMA di 'ais_s': se la sequenza si interrompe, o se lo
+  // stato proviene da una versione dell'app precedente all'introduzione del
+  // marcatore, resta una cache orfana. Una cache di proprietario ignoto non
+  // va consegnata a chi sta entrando: si svuota, dopo aver messo al sicuro
+  // in quarantena gli elementi non ancora sincronizzati.
+  if(lastUser!==user.email){
     // Prima di azzerare la cache condivisa, mette al sicuro eventuali
     // schede/punteggi dell'utente che sta uscendo NON ancora sincronizzati
     // col cloud — altrimenti un cambio account su un dispositivo condiviso
@@ -2178,8 +2190,12 @@ function onLogin(user){
       var orfaneS=schedeVecchie.filter(function(s){return pendS.indexOf(s.id)>-1||pendS.indexOf(String(s.id))>-1;});
       var orfaneP=puntiVecchi.filter(function(p){return pendP.indexOf(p.id)>-1||pendP.indexOf(String(p.id))>-1;});
       if(orfaneS.length||orfaneP.length){
-        localStorage.setItem('ais_quarantena__'+lastUser, JSON.stringify({schede:orfaneS,punti:orfaneP,pendingS:pendS,pendingP:pendP}));
-        console.warn('[Auth] '+(orfaneS.length+orfaneP.length)+' elementi non sincronizzati di '+lastUser+' messi in quarantena — verranno ripristinati al suo prossimo login su questo dispositivo');
+        // Con lastUser assente il proprietario è ignoto: i dati non vanno
+        // persi, ma nemmeno attribuiti a qualcuno. Finiscono sotto una
+        // chiave dedicata, recuperabile manualmente, che nessun login
+        // ripristina automaticamente.
+        localStorage.setItem('ais_quarantena__'+(lastUser||'proprietario-ignoto'), JSON.stringify({schede:orfaneS,punti:orfaneP,pendingS:pendS,pendingP:pendP}));
+        console.warn('[Auth] '+(orfaneS.length+orfaneP.length)+' elementi non sincronizzati di '+(lastUser||'proprietario ignoto')+' messi in quarantena — verranno ripristinati al suo prossimo login su questo dispositivo');
       }
     }
     // Utente diverso — svuota cache locale per evitare contaminazione tra account
@@ -3509,7 +3525,7 @@ document.addEventListener('click', function(e){
 
 
 
-const APP_VERSION='v300';
+const APP_VERSION='v301';
 
 // ─── SUPABASE via fetch REST (no CDN) — v20 ──────────────────────────────
 const SUPA_URL='https://rstxncushrlvjhlxulty.supabase.co';
