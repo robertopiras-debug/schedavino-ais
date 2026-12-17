@@ -1305,7 +1305,93 @@ const DN={
     {n:"Tharros",t:"IGT",tip:["Bianco","Rosso","Rosato"]},{n:"Trexenta",t:"IGT",tip:["Bianco","Rosso","Rosato"]},
     {n:"Valle del Tirso",t:"IGT",tip:["Bianco","Rosso","Rosato"]},{n:"Valli di Porto Pino",t:"IGT",tip:["Bianco","Rosso","Rosato"]}
   ],
-  'Piemonte':[{n:"Barolo",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Barbaresco",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Asti / Moscato d'Asti",t:"DOCG",tip:["Spumante dolce","Moscato d'Asti","Vendemmia tardiva"]},{n:"Barbera d'Asti",t:"DOCG",tip:["Rosso","Superiore","Nizza"]},{n:"Alta Langa",t:"DOCG",tip:["Blanc de Blancs","Blanc de Noirs","Rosé","Riserva"]},{n:"Gattinara",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Gavi",t:"DOCG",tip:["Bianco","Frizzante","Spumante","Riserva"]},{n:"Roero",t:"DOCG",tip:["Bianco","Rosso","Riserva"]},{n:"Brachetto d'Acqui",t:"DOCG",tip:["Rosso","Spumante","Passito"]},{n:"Barbera d'Alba",t:"DOC",tip:["Rosso","Superiore"]},{n:"Dolcetto d'Alba",t:"DOC",tip:["Rosso","Superiore"]},{n:"Langhe",t:"DOC",tip:["Bianco","Rosso","Nebbiolo","Arneis","Chardonnay"]},{n:"Nebbiolo d'Alba",t:"DOC",tip:["Rosso","Spumante"]},{n:"Piemonte",t:"DOC",tip:["Bianco","Rosso","Rosato","Spumante"]}],
+  'Piemonte':[
+    // ─── PIEMONTE — elenco completo: 19 DOCG + 41 DOC, nessuna IGT ───────────
+    // Fonte dei NOMI e del TIPO (DOCG/DOC): Regione Piemonte, Direzione
+    // Agricoltura — "Vini a Denominazione di origine, DOCG e DOC",
+    // regione.piemonte.it/web/temi/agricoltura/viticoltura-enologia/
+    // vini-denominazione-origine-docg-doc — pagina aggiornata al 30/10/2026,
+    // consultata il 17/12/2026. La stessa fonte precisa che "Il Piemonte non
+    // produce vini IGP/IGT": l'assenza di IGT qui non è una lacuna.
+    // Prima di questa revisione l'elenco conteneva 14 voci su 60.
+    //
+    // ATTENZIONE — le TIPOLOGIE (campo tip) NON hanno la stessa autorità dei
+    // nomi: non sono state estratte dai 60 disciplinari uno per uno, ma
+    // ricostruite come voci d'uso corrente. Vanno verificate sui disciplinari
+    // MASAF prima di considerarle attendibili (stesso problema generale del
+    // campo tip già annotato in TODO.md: mescola menzioni, colori, metodi,
+    // vitigni e sottozone sotto un'unica etichetta).
+    //
+    // Correzione di merito: "Nizza" era elencata come tipologia della Barbera
+    // d'Asti. Non lo è più dal 2014, quando è diventata DOCG autonoma; qui
+    // compare come denominazione a sé ed è stata tolta dalle tipologie.
+
+    // — le più ricorrenti, in testa per comodità di selezione —
+    {n:"Barolo",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Barbaresco",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Asti / Moscato d'Asti",t:"DOCG",tip:["Spumante dolce","Moscato d'Asti","Metodo classico","Vendemmia tardiva"]},
+    {n:"Barbera d'Asti",t:"DOCG",tip:["Rosso","Superiore"]},
+    {n:"Alta Langa",t:"DOCG",tip:["Blanc de Blancs","Blanc de Noirs","Rosé","Riserva"]},
+    {n:"Gattinara",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Gavi / Cortese di Gavi",t:"DOCG",tip:["Bianco","Frizzante","Spumante","Riserva"]},
+    {n:"Roero",t:"DOCG",tip:["Bianco","Rosso","Riserva"]},
+    {n:"Brachetto d'Acqui / Acqui",t:"DOCG",tip:["Rosso","Spumante","Rosé","Passito"]},
+    {n:"Barbera d'Alba",t:"DOC",tip:["Rosso","Superiore"]},
+    {n:"Dolcetto d'Alba",t:"DOC",tip:["Rosso","Superiore"]},
+    {n:"Langhe",t:"DOC",tip:["Bianco","Rosso","Nebbiolo","Arneis","Chardonnay","Favorita","Freisa","Rossese bianco"]},
+    {n:"Nebbiolo d'Alba",t:"DOC",tip:["Rosso","Spumante"]},
+    {n:"Piemonte",t:"DOC",tip:["Bianco","Rosso","Rosato","Spumante","Cortese","Chardonnay","Moscato","Barbera","Grignolino","Bonarda","Brachetto","Albarossa"]},
+
+    // — le altre DOCG —
+    {n:"Barbera del Monferrato Superiore",t:"DOCG",tip:["Rosso"]},
+    {n:"Canelli / Moscato di Canelli",t:"DOCG",tip:["Bianco","Riserva"]},
+    {n:"Dogliani",t:"DOCG",tip:["Rosso","Superiore"]},
+    {n:"Dolcetto di Diano d'Alba / Diano d'Alba",t:"DOCG",tip:["Rosso","Superiore"]},
+    {n:"Dolcetto di Ovada Superiore / Ovada",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Erbaluce di Caluso / Caluso",t:"DOCG",tip:["Bianco","Spumante","Passito","Passito Riserva"]},
+    {n:"Ghemme",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Nizza",t:"DOCG",tip:["Rosso","Riserva"]},
+    {n:"Ruchè di Castagnole Monferrato",t:"DOCG",tip:["Rosso"]},
+    {n:"Terre Alfieri",t:"DOCG",tip:["Arneis","Nebbiolo","Riserva"]},
+
+    // — le altre DOC —
+    {n:"Alba",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Albugnano",t:"DOC",tip:["Rosso","Rosato","Superiore","Riserva"]},
+    {n:"Barbera del Monferrato",t:"DOC",tip:["Rosso","Frizzante"]},
+    {n:"Boca",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Bramaterra",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Calosso",t:"DOC",tip:["Rosso","Passito"]},
+    {n:"Canavese",t:"DOC",tip:["Bianco","Rosso","Rosato","Nebbiolo","Barbera","Spumante"]},
+    {n:"Carema",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Cisterna d'Asti",t:"DOC",tip:["Rosso","Superiore"]},
+    {n:"Colli Tortonesi",t:"DOC",tip:["Bianco","Rosso","Rosato","Timorasso","Cortese","Favorita","Barbera","Dolcetto","Freisa","Moscato","Chiaretto","Riserva","Spumante","Frizzante","Novello","Monleale","Terre di Libarna"]},
+    {n:"Collina Torinese",t:"DOC",tip:["Rosso","Barbera","Bonarda","Freisa","Malvasia","Pelaverga","Cari"]},
+    {n:"Colline Novaresi",t:"DOC",tip:["Bianco","Rosso","Rosato","Nebbiolo","Uva rara","Vespolina","Croatina","Barbera"]},
+    {n:"Colline Saluzzesi",t:"DOC",tip:["Rosso","Pelaverga","Quagliano","Quagliano spumante"]},
+    {n:"Cortese dell'Alto Monferrato",t:"DOC",tip:["Bianco","Frizzante","Spumante"]},
+    {n:"Coste della Sesia",t:"DOC",tip:["Bianco","Rosso","Rosato","Nebbiolo","Croatina","Vespolina","Barbera"]},
+    {n:"Dolcetto d'Acqui",t:"DOC",tip:["Rosso","Superiore"]},
+    {n:"Dolcetto d'Asti",t:"DOC",tip:["Rosso","Superiore"]},
+    {n:"Dolcetto di Ovada",t:"DOC",tip:["Rosso"]},
+    {n:"Fara",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Freisa d'Asti",t:"DOC",tip:["Rosso","Superiore","Frizzante","Spumante"]},
+    {n:"Freisa di Chieri",t:"DOC",tip:["Rosso","Superiore","Frizzante","Spumante"]},
+    {n:"Gabiano",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Grignolino d'Asti",t:"DOC",tip:["Rosso"]},
+    {n:"Grignolino del Monferrato Casalese",t:"DOC",tip:["Rosso"]},
+    {n:"Lessona",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Loazzolo",t:"DOC",tip:["Passito"]},
+    {n:"Malvasia di Casorzo d'Asti / Casorzo",t:"DOC",tip:["Rosso","Rosato","Spumante","Passito"]},
+    {n:"Malvasia di Castelnuovo Don Bosco",t:"DOC",tip:["Rosso","Spumante"]},
+    {n:"Monferrato",t:"DOC",tip:["Bianco","Rosso","Rosato","Chiaretto","Dolcetto","Freisa","Casalese Cortese","Nebbiolo"]},
+    {n:"Pinerolese",t:"DOC",tip:["Rosso","Rosato","Barbera","Bonarda","Freisa","Dolcetto","Doux d'Henry","Ramìe"]},
+    {n:"Rubino di Cantavenna",t:"DOC",tip:["Rosso"]},
+    {n:"Sizzano",t:"DOC",tip:["Rosso","Riserva"]},
+    {n:"Strevi",t:"DOC",tip:["Passito"]},
+    {n:"Valli Ossolane",t:"DOC",tip:["Bianco","Rosso","Nebbiolo","Superiore"]},
+    {n:"Valsusa",t:"DOC",tip:["Rosso"]},
+    {n:"Verduno Pelaverga / Verduno",t:"DOC",tip:["Rosso"]}
+  ],
   'Toscana':[{n:"Brunello di Montalcino",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Chianti",t:"DOCG",tip:["Rosso","Riserva","Superiore","Colli Fiorentini","Colli Senesi","Rufina"]},{n:"Chianti Classico",t:"DOCG",tip:["Annata","Riserva","Gran Selezione"]},{n:"Morellino di Scansano",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Vernaccia di San Gimignano",t:"DOCG",tip:["Bianco","Riserva"]},{n:"Vino Nobile di Montepulciano",t:"DOCG",tip:["Rosso","Riserva"]},{n:"Bolgheri",t:"DOC",tip:["Bianco","Rosso","Rosato","Superiore"]},{n:"Bolgheri Sassicaia",t:"DOC",tip:["Rosso"]},{n:"Maremma Toscana",t:"DOC",tip:["Bianco","Rosso","Rosato"]},{n:"Rosso di Montalcino",t:"DOC",tip:["Rosso"]},{n:"Toscana",t:"IGT",tip:["Bianco","Rosso","Rosato","Passito","Vin Santo"]}],
   'Veneto':[{n:"Amarone della Valpolicella",t:"DOCG",tip:["Rosso","Riserva","Classico","Valpantena"]},{n:"Conegliano Valdobbiadene Prosecco",t:"DOCG",tip:["Extra Brut","Brut","Extra Dry","Dry","Frizzante","Cartizze","Rive"]},{n:"Soave Superiore",t:"DOCG",tip:["Classico","Riserva"]},{n:"Bardolino",t:"DOC",tip:["Rosso","Chiaretto","Novello","Superiore"]},{n:"Lugana",t:"DOC",tip:["Bianco","Superiore","Riserva","Vendemmia tardiva","Spumante"]},{n:"Prosecco",t:"DOC",tip:["Extra Brut","Brut","Extra Dry","Dry","Frizzante","Tranquillo"]},{n:"Soave",t:"DOC",tip:["Classico","Classico Superiore","Spumante"]},{n:"Valpolicella",t:"DOC",tip:["Rosso","Classico","Ripasso","Superiore"]}],
   'Sicilia':[{n:"Cerasuolo di Vittoria",t:"DOCG",tip:["Rosso","Classico"]},{n:"Etna",t:"DOC",tip:["Bianco","Rosso","Rosato","Bianco Superiore","Riserva","Spumante"]},{n:"Marsala",t:"DOC",tip:["Fine","Superiore","Superiore Riserva","Vergine","Vergine Stravecchio"]},{n:"Moscato di Pantelleria",t:"DOC",tip:["Naturale","Naturalmente dolce","Passito","Passito Riserva"]},{n:"Sicilia",t:"IGT",tip:["Bianco","Rosso","Rosato","Passito","Vendemmia tardiva"]}],
@@ -2639,7 +2725,41 @@ function onReg(){
   up();
 }
 function fDen(){rDen(document.getElementById('dS').value);sDen();up();}
-function rDen(q){var reg=document.getElementById('wR').value,dd=document.getElementById('dD'),list=DN[reg]||[],ql=q.toLowerCase(),fil=q?list.filter(function(d){return d.n.toLowerCase().indexOf(ql)>-1}):list;if(!fil.length){dd.innerHTML='<div class="di" style="color:#aaa;font-style:italic;cursor:default">Nessuna denominazione trovata</div>';return;}dd.innerHTML=fil.map(function(d){return'<div class="di" onclick="pdDen(\''+d.n.replace(/'/g,"\\'")+"','"+d.t+"')\"><span class=\"dbg b"+d.t.toLowerCase()+'">'+d.t+'</span>'+d.n+'</div>'}).join('');}
+// v303 — la ricerca guarda anche dentro le TIPOLOGIE, non solo il nome della
+// denominazione. Il degustatore cerca il vino che ha nel bicchiere, e quasi
+// sempre lo chiama col nome del vitigno o della menzione in etichetta: chi
+// digita "Timorasso" o "Arneis" cerca il proprio vino, e prima non trovava
+// nulla perché quelle parole sono tipologie di "Colli Tortonesi" e di
+// "Langhe", non nomi di denominazione. Quando la corrispondenza viene da una
+// tipologia e non dal nome, la voce la mostra accanto alla denominazione, così
+// è chiaro perché è comparsa.
+function rDen(q){
+  var reg=document.getElementById('wR').value,
+      dd=document.getElementById('dD'),
+      list=DN[reg]||[],
+      ql=q.toLowerCase().trim(),
+      fil;
+  if(!ql){
+    fil=list.map(function(d){return{d:d,via:null};});
+  } else {
+    fil=[];
+    list.forEach(function(d){
+      if(d.n.toLowerCase().indexOf(ql)>-1){ fil.push({d:d,via:null}); return; }
+      var t=(d.tip||[]).find(function(x){return x.toLowerCase().indexOf(ql)>-1;});
+      if(t) fil.push({d:d,via:t});
+    });
+  }
+  if(!fil.length){
+    dd.innerHTML='<div class="di" style="color:#aaa;font-style:italic;cursor:default">Nessuna denominazione trovata</div>';
+    return;
+  }
+  dd.innerHTML=fil.map(function(o){
+    var d=o.d;
+    var extra=o.via?'<span style="color:#888;font-size:11px"> · '+o.via+'</span>':'';
+    return '<div class="di" onclick="pdDen(\''+d.n.replace(/'/g,"\\'")+"','"+d.t+"')\">"+
+           '<span class="dbg b'+d.t.toLowerCase()+'">'+d.t+'</span>'+d.n+extra+'</div>';
+  }).join('');
+}
 function sDen(){var r=document.getElementById('wR').value;if(!r)return;rDen(document.getElementById('dS').value);document.getElementById('dD').style.display='block';setTimeout(function(){document.addEventListener('click',clOut,{once:true})},10);}
 function clOut(e){if(!e.target.closest('.dw'))document.getElementById('dD').style.display='none';}
 function pdDen(n,t){
@@ -3525,7 +3645,7 @@ document.addEventListener('click', function(e){
 
 
 
-const APP_VERSION='v302';
+const APP_VERSION='v303';
 
 // ─── SUPABASE via fetch REST (no CDN) — v20 ──────────────────────────────
 const SUPA_URL='https://rstxncushrlvjhlxulty.supabase.co';
