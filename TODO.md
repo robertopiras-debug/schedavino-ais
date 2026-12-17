@@ -24,6 +24,38 @@ DOP/DOCG (non la classificazione regionale usata per i vitigni — quella
 originale per l'oggetto `DN` — va tracciata da zero, stesso problema
 già trovato per `VIT`.
 
+### Colonna `tipologia` — stringa impastata, da scomporre in 3 campi
+**Aggiunto 17/12/2026, su richiesta di Rob di "ricordarglielo dopo il test".**
+
+Al salvataggio, `salvaScheda()` costruisce `tipCombinata` concatenando in
+un'unica stringa tre cose di natura diversa:
+
+```js
+tipCombinata = [selColore, selMenzione, selBase, notaLib].filter(Boolean).join(' ')
+```
+
+e la scrive nella colonna `tipologia` di `schede_analitiche` e di
+`valutazioni_punti`. Un Timorasso finisce dentro come `"Bianco Timorasso
+Fermo"`; le schede attuali contengono `"Bianco Fermo"`, `"Rosso Fermo"`,
+`"Bianco Spumante"`.
+
+Per la visualizzazione va bene. Per interrogare i dati no: "tutti i
+Timorasso degustati" o "tutti i Riserva" diventano ricerche dentro una
+stringa, e una menzione non è distinguibile per via strutturale da una
+parola finita lì per altro motivo. Il problema peggiora man mano che
+l'elenco denominazioni si completa e le menzioni entrano davvero in uso
+(prima del 17/12/2026 nessuna scheda ne aveva una).
+
+Da fare: tre colonne distinte — `colore`, `menzione`, `modalita` —
+mantenendo `tipologia` come stringa calcolata per la sola
+visualizzazione, così le schede già salvate restano leggibili. La
+migrazione dei dati esistenti è semplice finché le tipologie sono solo
+coppie colore+modalità: oggi sono tutte di quella forma.
+
+Collegato al punto qui sopra sul campo `tip` di `DN`: è lo stesso
+problema visto dalle due estremità, una volta in ingresso e una in
+uscita.
+
 ### Vitigni — fase 2 (rimandata volutamente)
 Fase 1 completata: tabella `vitigni_sardegna` su Supabase, 108 varietà,
 fonte: Regione Autonoma della Sardegna — Assessorato Agricoltura,
